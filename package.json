@@ -6,15 +6,20 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest --run"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@googleapis/drive": "^27.1.0",
     "@portabletext/react": "^5.0.0",
     "@sanity/image-url": "^1.2.0",
     "@sanity/vision": "^4.13.0",
     "@vercel/analytics": "^1.5.0",
+    "@vercel/kv": "^3.0.0",
+    "cheerio": "^1.2.0",
     "date-fns": "^4.1.0",
+    "framer-motion": "^15.0.1",
     "next": "^16.2.4",
     "next-sanity": "^11.6.4",
     "react": "^19.2.5",
@@ -27,9 +32,14 @@
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "baseline-browser-mapping": "^2.10.21",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
-    "tailwindcss": "^4"
+    "fast-check": "^4.11.0",
+    "jsdom": "^29.1.1",
+    "tailwindcss": "^4",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,13 +1,11 @@
 /*Mahika Bagri*/ 
-/*August 1 2025*/ 
+/*August 10 2025*/ 
 import Link from "next/link"; 
 
 export default function MobileEntry() { 
   return ( 
-    /* Added 'flex justify-center' here to center the 365px column */
     <div className="h-full w-full flex justify-center overflow-y-auto overflow-x-hidden"> 
       
-      {/* Kept your explicit width container */}
       <div className="relative h-full" style={{ width: "365px" }} > 
         <img 
           src="/PortfolioEntryMobile.png" 

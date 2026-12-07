@@ -1,8 +1,7 @@
 /*Mahika Bagri*/
-/*April 22 2026*/
+/*August 10 2026*/
 
 import Link from "next/link";
-import Image from "next/image";
 
 export default function ProjectContainer({projects, title, h2Color, cardColor, cardHeadColor, raw, alive}) {
   return (

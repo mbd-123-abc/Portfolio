@@ -1,0 +1,4 @@
+// The headline is never truncated: its font size auto-shrinks to fit the slot.
+export const BREAKING_NEWS = "Local developer refuses to rest after 24-hour flight; caught instead animating portfolio, writing job applications, catching up on GitHub backlogs, and writing a new book.";
+// Auto-fits to the ruled lines beside the polaroid: line height equals the rule spacing.
+export const EDITORIAL_TEXT = "Sometimes I scare myself out of doing things. Finishing a project, going to an event, even talking to someone. If there is anything my cousin's wedding taught me, it is you cannot stop bad things from happening (trust me... they will happen), you can only choose not to focus on them. So when I got back, instead of fretting about being unable to sleep, I used the time to finish all the projects I was anxious about. Exhausted? Yes. But the backlog is finally clear.";

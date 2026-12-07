@@ -1,0 +1,27 @@
+const EMPTY_JOURNAL_NOTES = [
+    { id: "fake-note-01", name: "A raccoon borrowed my tiny espresso machine." },
+    { id: "fake-note-02", name: "My cactus says I need to leaf it alone." },
+    { id: "fake-note-03", name: "Today's forecast: 90% chance of snacks." },
+    { id: "fake-note-04", name: "I came, I saw, I forgot why I came." },
+    { id: "fake-note-05", name: "My houseplants have started a union." },
+    { id: "fake-note-06", name: "The pigeons know what I did with the crumbs." },
+    { id: "fake-note-07", name: "I put my to-do list on a to-do list." },
+    { id: "fake-note-08", name: "My soup needs a tiny motivational speech." },
+    { id: "fake-note-09", name: "Borrowed a book; now it owes me money." },
+    { id: "fake-note-10", name: "The moon left me on read again." },
+    { id: "fake-note-11", name: "I have one brain cell; it's on lunch." },
+    { id: "fake-note-12", name: "A duck just out-waddled my life goals." },
+    { id: "fake-note-13", name: "My socks are staging a disappearing act." },
+    { id: "fake-note-14", name: "I made tea and immediately forgot it." },
+    { id: "fake-note-15", name: "The toaster has excellent emotional support." },
+    { id: "fake-note-16", name: "Dear future me: hide the good biscuits." },
+    { id: "fake-note-17", name: "My goldfish has better screen-time limits." },
+    { id: "fake-note-18", name: "Currently accepting applications for a nap." },
+    { id: "fake-note-19", name: "The cheese is in charge of this meeting." },
+    { id: "fake-note-20", name: "I waved back at a very convincing lamp." },
+    { id: "fake-note-21", name: "This note was approved by three sleepy cats." },
+    { id: "fake-note-22", name: "My calendar says it's time to panic politely." },
+    { id: "fake-note-23", name: "I tried to tell a joke; it needed a patch." },
+];
+
+export default EMPTY_JOURNAL_NOTES;

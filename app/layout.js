@@ -4,6 +4,8 @@
 import { Permanent_Marker } from "next/font/google"; 
 import { Nunito } from "next/font/google"; 
 import { Bebas_Neue } from "next/font/google"; 
+import { Lovers_Quarrel } from "next/font/google"; 
+import { Tangerine } from "next/font/google"; 
 import "./globals.css";
 import Footer from "./components/Footer";
 import { Analytics } from '@vercel/analytics/react';
@@ -11,6 +13,13 @@ import { Analytics } from '@vercel/analytics/react';
 const permanentMarker = Permanent_Marker({
   weight: '400',
   subsets: ["latin"],
+  variable: "--font-permanentMarker",
+});
+ 
+const tangerine = Tangerine({
+  weight: '400',
+  subsets: ["latin"],
+  variable: "--font-tangerine",
 });
 
 const nunito = Nunito({
@@ -24,6 +33,12 @@ const bebasNeue = Bebas_Neue({
   variable: "--font-bebasNeue",
 });
 
+const loversQuarrel = Lovers_Quarrel({
+  weight: '400',
+  subsets: ["latin"],
+  variable: "--font-loversQuarrel",
+});
+
 export const metadata = {
   title: "My Website",
   description: "Welcome to my website!",
@@ -32,7 +47,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${permanentMarker.className} antialiased`}>
+      <body className={`${permanentMarker.className} ${permanentMarker.variable} ${tangerine.variable} ${loversQuarrel.variable} antialiased`}>
         {children}
         <Footer />
         <Analytics />

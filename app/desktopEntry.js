@@ -1,8 +1,7 @@
 /*Mahika Bagri*/
-/*December 14 2025*/
+/*August 10 2026*/
 
 import Link from "next/link";
-import Image from "next/image";
 
 export default function DesktopEntry() {
   return (
@@ -16,13 +15,21 @@ export default function DesktopEntry() {
       <Link href="/cafe"  
       className="absolute z-10"
       style={{
-        top: "45%",
-        left: "45%",
-        width: "8%",
-        height: "7%",
+        top: "46%",
+        left: "48%",
+        width: "5%",
+        height: "8%",
       }}
     />
-
+    <Link href="/dailygrind"  
+      className="absolute z-10"
+      style={{
+        top: "65%",
+        left: "15%",
+        width: "9%",
+        height: "27%",
+      }}
+    />
     </div>
   );
 }

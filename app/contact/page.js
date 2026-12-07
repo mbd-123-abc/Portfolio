@@ -4,6 +4,7 @@
 
 "use client";
 
+import Link from "next/link";
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
@@ -43,6 +44,13 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[eaffea] p-6">
+      <Link href="/cafe">
+        <img
+          src="/HomeButton.png"
+          alt="Home Button"
+          className="home-static"
+        />
+      </Link>
       <div
         className="w-full max-w-2xl p-8 rounded-2xl border-4 border-[#eaffea]/30 shadow-2xl"
         style={{ backgroundColor: "#2a2e2e" }}

@@ -1,6 +1,7 @@
 /*Mahika Bagri*/
 /*April 22 2026*/
 
+import Link from "next/link";
 import ProjectContainer from "../components/ProjectsContainer";
 
 export default function ProjectsPage() {
@@ -18,6 +19,13 @@ export default function ProjectsPage() {
           backgroundColor:"#000000"
       }}
     >
+      <Link href="/cafe">
+        <img
+          src="/HomeButton.png"
+          alt="Home Button"
+          className="home-scroll"
+        />
+      </Link>
 
       <ProjectContainer
         projects={professional_projects}

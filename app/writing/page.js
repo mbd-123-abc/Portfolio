@@ -2,6 +2,7 @@
 /*April 22 2026*/
 
 import ProjectContainer from "../components/ProjectsContainer";
+import Link from "next/link";
 
 export default function ProjectsPage() {
 
@@ -28,6 +29,13 @@ export default function ProjectsPage() {
           backgroundColor:"#614531"
       }}
     >
+      <Link href="/cafe">
+        <img
+          src="/HomeButton.png"
+          alt="Home Button"
+          className="home-scroll"
+        />
+      </Link>
     {book_projects?.length > 0 && (
       <ProjectContainer
         projects={book_projects}
