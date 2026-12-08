@@ -2,6 +2,7 @@
 /*August 15 2026*/
 
 import Link from "next/link";
+import GlowLink from "../components/GlowLink.js";
 import {useState} from "react";
 
 export default function DesktopCafe() {
@@ -16,8 +17,7 @@ export default function DesktopCafe() {
         className="w-full h-full object-contain"
       />
 
-      <Link href="/coding"  
-        className="absolute z-10"
+      <GlowLink glowKey="cafe:coding" href="/coding" className="absolute z-10"
         style={{
         top: "30%",
         left: "54%",
@@ -25,48 +25,43 @@ export default function DesktopCafe() {
         height: "13%"
         }}
       />
-      <Link href="/writing"  
-        className="absolute z-10"
+      <GlowLink glowKey="cafe:writing" href="/writing" className="absolute z-10"
         style={{
-        top: "16%",
-        left: "13%",
-        width: "5%",
-        height: "12%"
+        top: "15%",
+        left: "12%",
+        width: "7%",
+        height: "15%"
         }}
       />
-      <Link href="/contact"  
-        className="absolute z-10"
+      <GlowLink glowKey="cafe:contact" href="/contact" className="absolute z-10"
         style={{
-        top: "73%",
-        left: "82%",
-        width: "6%",
-        height: "5%"
+        top: "72%",
+        left: "82.5%",
+        width: "7%",
+        height: "9%"
         }}
       />
-      <Link href="/menu"  
-        className="absolute z-10"
+      <GlowLink glowKey="cafe:menu" href="/menu" className="absolute z-10"
         style={{
         top: "44%",
         left: "76%",
-        width: "9%",
+        width: "7%",
         height: "4%"
         }}
       />
-    <Link href="/currentread"
-        className="absolute z-10"
+    <GlowLink glowKey="cafe:currentread" href="/currentread" className="absolute z-10"
         style={{
         top: "60%",
-        left: "37%",
-        width: "6%",
+        left: "37.5%",
+        width: "6.5%",
         height: "6%"
         }}
       />
-      <Link href="/journal"  
-        className="absolute z-10"
+      <GlowLink glowKey="cafe:journal" href="/journal" className="absolute z-10"
         style={{
-        top: "60%",
+        top: "61%",
         left: "27%",
-        width: "6%",
+        width: "7%",
         height: "6%"
         }}
       />

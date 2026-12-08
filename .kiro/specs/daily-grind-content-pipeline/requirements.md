@@ -274,14 +274,32 @@ Status rules:
 
 1. THE Mobile_Page for each of the four pages SHALL show a home button that links to `/cafe`, matching the desktop pages.
 2. THE Daily_Grind Mobile_Page SHALL show `DailyGrindMobile.png` at its 365 × 675 aspect ratio, scaled to the window width, and SHALL position every overlay by percentages of the Mobile_Artwork measured from its pixels.
-3. THE Daily_Grind Mobile_Page SHALL request the Read_Route once and show the same `fresh` and `works` items, links, previews, incognito icons, title scaling and plain-text rules as the desktop Daily_Grind_Page.
+3. THE Daily_Grind Mobile_Page SHALL request the Read_Route once and show the same `fresh` and `works` items, links, previews, incognito icons, title scaling and plain-text rules as the desktop Daily_Grind_Page, and SHALL NOT show the card blurbs.
 4. THE Daily_Grind Mobile_Page SHALL show a drawn airplane surrounded by hearts in the Breaking News photo, and the Breaking News headline on the lines next to it.
 5. THE Daily_Grind Mobile_Page SHALL show `Newspaper.jpeg` uncropped inside the Author's Editorial photo and the editorial text on the lines next to it, in solid text color.
 6. THE Daily_Grind Mobile_Page SHALL shrink the Breaking News headline and the editorial text to fit their areas and SHALL NOT truncate either of them.
 7. THE Menu Mobile_Page SHALL keep `MenuMobile.png` fixed and SHALL show the four menu sections, the Archive links and the secret-code input in a scrollable area inside the frame's inner border.
 8. WHEN a visitor enters the secret code `3spr3ss0` and presses Enter on the Menu Mobile_Page, THE Menu Mobile_Page SHALL behave as the desktop menu does.
 9. THE Current_Read Mobile_Page SHALL show `CurrentReadMobile.png` and SHALL make the book a link to `NEXT_PUBLIC_CURRENT_READ`.
-10. THE Current_Read Mobile_Page SHALL split `NEXT_PUBLIC_CURRENT_READ_QUOTE` into separate quotes and SHALL place them on cream paper notes above the book, and SHALL place any quote that does not fit above the book below the book.
+10. THE Current_Read Mobile_Page SHALL show `NEXT_PUBLIC_CURRENT_READ_QUOTE` as plain text with its line breaks preserved.
 11. THE Journal Mobile_Page SHALL show `JournalBack.png` at the screen height with horizontal scrolling, as `mobileCafe.js` does, and SHALL place the listed and pinned sticky notes over it at the same relative positions as the desktop Journal.
 12. WHILE the Journal Mobile_Page is scrolled in any direction, THE Note_Form SHALL stay fixed at the top of the screen.
 13. THE Journal Mobile_Page SHALL keep the existing sticky-note loading, posting, rate-limit and error behavior.
+14. THE landing Mobile_Page (`app/mobileEntry.js`) SHALL show the desktop `PortfolioEntry.png` at the screen height with horizontal scrolling, and SHALL place the café and Daily Grind links over it at the same relative positions as `app/desktopEntry.js`.
+15. WHEN the landing or café Mobile_Page first renders, THE page SHALL scroll horizontally to `LISTED_LEFT_PERCENT` (set in each file) percent of the image width, so the middle of the scene is in view.
+16. THE café Mobile_Page SHALL place the same links and secret-code button over `Cafe.png` at the same relative positions as `app/cafe/desktopCafe.js`.
+17. THE landing, café and Current_Read pages SHALL show a golden glow around each tap area drawn over the artwork, on desktop and mobile, except the café secret-code button, until the visitor activates that tap area once on the device, after which THE page SHALL stop showing that glow on later visits.
+
+### Requirement 18: Scroll hints
+**User Story:** As a visitor on a phone, I want a visible arrow where a page continues past the screen edge, so that I know I can scroll.
+#### Acceptance Criteria
+1. WHILE a scrolling Mobile_Page has more content past an edge, THE page SHALL show an arrow chevron at that edge pointing toward the unseen content: left and right for horizontal scrolling, up and down for vertical scrolling.
+2. WHEN the visitor scrolls to within 4 pixels of an edge, THE page SHALL hide the arrow for that edge, and SHALL fade arrows in and out instead of switching them instantly.
+3. THE scroll hints SHALL NOT receive taps or other pointer events, so that links and buttons under them stay usable.
+4. THE scroll hints SHALL be hidden from screen readers with `aria-hidden="true"`.
+5. WHILE the visitor prefers reduced motion, THE scroll hints SHALL NOT animate.
+6. THE landing, café and Journal Mobile_Pages SHALL show horizontal scroll hints, and THE Daily_Grind, Menu and Current_Read Mobile_Pages SHALL show vertical scroll hints, with the Menu hint kept inside the menu frame.
+7. WHEN the visitor scrolls to an edge by their own interaction, THE page SHALL remember that side on the device and SHALL NOT show the arrow for that side again, on that visit or on later visits.
+8. THE initial scroll position, and any scroll the page performs programmatically before the visitor interacts, SHALL NOT count as reaching an edge.
+9. IF browser storage is unavailable, THEN THE page SHALL hide the arrow for the reached side for the current visit only and SHALL NOT fail.
+10. THE Menu and Daily_Grind Mobile_Pages SHALL show only the down arrow and SHALL NOT show an up arrow.

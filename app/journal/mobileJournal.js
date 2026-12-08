@@ -4,124 +4,61 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import EMPTY_JOURNAL_NOTES from "./emptyJournalNotes";
+import { useEffect, useRef } from "react";
+import useStickyNotes from "./useStickyNotes";
+import HeartPin from "./HeartPin";
+import ScrollHint from "../components/ScrollHint.js";
+
+/*
+ * Layout assumption: the desktop percentages were tuned for a screen with the
+ * same proportions as the artwork (1536x1024), so they are reused unchanged
+ * relative to the image box. All sizes inside the box use container units
+ * (cqh/cqw) so they scale with the image: 1cqh = 1% of the box height.
+ * Desktop reference: 24.5px / 1024px ~ 2.4cqh, 17px ~ 1.7cqh, 30px pin ~ 3cqh.
+ */
+const LISTED_LEFT_PERCENT = 35;
 
 export default function MobileJournal() {
-    const [stickyNotes, setStickyNotes] = useState([]);
-    const [input, setInput] = useState("");
-    const [error, setError] = useState("");
+    const { listedNotes, pinnedNotes, input, updateInput, error, addStickyNote } = useStickyNotes();
+    const scrollerRef = useRef(null);
 
-    const getStickyNotes = useCallback(async () => {
-        try {
-            const res = await fetch("/api/stickyNotes", { cache: "no-store" });
-            const data = await res.json();
-
-            if (!res.ok) {
-                throw new Error(data.error || "Unable to load sticky notes.");
-            }
-            if (!Array.isArray(data.notes) ||
-                data.notes.some((note) => !note || typeof note.id !== "string" || typeof note.name !== "string")) {
-                throw new Error("The notes service returned an invalid response.");
-            }
-
-            // setStickyNotes(data.notes.length > 0 ? data.notes : EMPTY_JOURNAL_NOTES);
-            setStickyNotes(data.notes);
-            setError("");
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Unable to load sticky notes.");
-        }
+    // Start with the listed-notes column near the left edge of the screen.
+    useEffect(() => {
+        const el = scrollerRef.current;
+        if (!el) return;
+        const place = () => {
+            el.scrollLeft = Math.max(0, (el.scrollWidth * LISTED_LEFT_PERCENT) / 100 - 12);
+        };
+        place();
+        // Image may not have loaded yet; the box has a fixed aspect ratio so
+        // scrollWidth is already correct, but re-apply after layout settles.
+        const id = window.requestAnimationFrame(place);
+        return () => window.cancelAnimationFrame(id);
     }, []);
 
-    useEffect(() => {
-        getStickyNotes();
-    }, [getStickyNotes]);
-
-    const updateInput = (e) => {
-        setInput(e.target.value);
-    };
-
-    const getDeviceId = () => {
-        const storageKey = "journal_device_id";
-        let deviceId = window.localStorage.getItem(storageKey);
-        const isValidDeviceId =
-            typeof deviceId === "string" &&
-            /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(deviceId);
-
-        if (!isValidDeviceId) {
-            if (typeof window.crypto?.randomUUID === "function") {
-                deviceId = window.crypto.randomUUID();
-            } else {
-                const bytes = new Uint8Array(16);
-                window.crypto.getRandomValues(bytes);
-                bytes[6] = (bytes[6] & 0x0f) | 0x40;
-                bytes[8] = (bytes[8] & 0x3f) | 0x80;
-                const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-                deviceId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-            }
-            window.localStorage.setItem(storageKey, deviceId);
-        }
-
-        return deviceId;
-    };
-
-    const addStickyNote = async (e) => {
-        e.preventDefault();
-        if (input.trim() === "") {
-            setError("Please enter a note.");
-            return;
-        }
-
-        try {
-            const res = await fetch("/api/stickyNotes", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: input,
-                    destination: "journal",
-                    deviceId: getDeviceId(),
-                }),
-            });
-
-            const data = await res.json();
-            if (!res.ok) {
-                throw new Error(data.error || "Unable to post your note.");
-            }
-
-            setInput("");
-            setError("");
-            await getStickyNotes();
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Servers unreachable. Try again later.");
-        }
-    };
-
-    const latestNotes = stickyNotes.slice(0, 23);
-    const listedNotes = latestNotes.slice(0, 15);
-    const pinnedNotes = latestNotes.slice(15, 23);
-
     return (
-        <main className="min-h-screen px-4 py-6">
-            <div className="mx-auto w-full max-w-md">
-                <Link href="/cafe" className="mb-5 inline-block">
-                    <img src="/HomeButton.png" alt="Back to cafe" width="56" />
-                </Link>
-
-                <section
-                    aria-labelledby="journal-title"
-                    className="rounded-2xl border border-[#d6b975] bg-[#fff4df] p-4 shadow-lg"
-                >
-                    <h1 id="journal-title" className="menu-title mb-3 text-center text-4xl">
-                        Journal
-                    </h1>
-                    <form
-                        className="flex items-center gap-2"
-                        onSubmit={addStickyNote}
-                    >
+        <main>
+            <div
+                style={{
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    zIndex: 50,
+                    background: "#fff4df",
+                    borderBottom: "1px solid #d6b975",
+                    boxShadow: "0 2px 6px rgba(50, 30, 10, 0.25)",
+                    padding: "calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px",
+                }}
+            >
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <Link href="/cafe" style={{ flexShrink: 0, display: "block" }}>
+                        <img src="/HomeButton.png" alt="Back to cafe" style={{ width: "80px", height: "auto", display: "block" }} />
+                    </Link>
+                    <form onSubmit={addStickyNote} style={{ display: "flex", flex: 1, minWidth: 0, gap: "8px" }}>
                         <input
-                            className="input min-w-0 flex-1"
+                            className="input"
+                            style={{ flex: 1, minWidth: 0, width: "auto", fontSize: "16px" }}
                             type="text"
                             placeholder="Leave a Note"
                             aria-label="Leave a note"
@@ -129,59 +66,133 @@ export default function MobileJournal() {
                             onChange={updateInput}
                             maxLength={50}
                         />
-                        <button type="submit" className="button shrink-0">
+                        <button type="submit" className="button" style={{ width: "auto", flexShrink: 0, fontSize: "16px", padding: "0 14px" }}>
                             Post
                         </button>
                     </form>
+                </div>
+            </div>
+            {error && (
+                <div
+                    role="alert"
+                    className="errorMessage"
+                    style={{
+                        position: "fixed",
+                        top: "calc(env(safe-area-inset-top, 0px) + 66px)",
+                        left: 0,
+                        right: 0,
+                        zIndex: 49,
+                        textAlign: "center",
+                        padding: "4px 12px",
+                        background: "rgba(255, 244, 223, 0.92)",
+                    }}
+                >
+                    {error}
+                </div>
+            )}
 
-                    {error && (
-                        <p className="mt-3 text-center text-sm text-red-800" role="alert">
-                            {error}
-                        </p>
-                    )}
-
-                    <ol aria-label="Latest sticky notes" className="mt-5 list-none space-y-2 p-0">
-                        {listedNotes.map((note) => (
+            <ScrollHint
+                hintKey="journal"
+                targetRef={scrollerRef}
+                axis="x"
+                insetTop="calc(env(safe-area-inset-top, 0px) + 66px)"
+            />
+            <div
+                ref={scrollerRef}
+                style={{ height: "100dvh", overflowX: "auto", overflowY: "hidden" }}
+            >
+                <div
+                    style={{
+                        position: "relative",
+                        height: "100dvh",
+                        aspectRatio: "1536 / 1024",
+                        containerType: "size",
+                    }}
+                >
+                    <img
+                        src="/JournalBack.png"
+                        alt="Journal"
+                        style={{ width: "100%", height: "100%", display: "block", maxWidth: "none" }}
+                    />
+                    <ul
+                        aria-label="Latest sticky notes"
+                        style={{
+                            position: "absolute",
+                            top: "26%",
+                            left: "22%",
+                            width: "30%",
+                            height: "56%",
+                            listStyle: "none",
+                            padding: 0,
+                            margin: 0,
+                        }}
+                    >
+                        {listedNotes.map((note, index) => (
                             <li
                                 key={note.id}
-                                className="rounded-lg border border-[#e7c89b] bg-[#fffaf0] px-3 py-2"
+                                className="menu-title"
                                 style={{
-                                    fontFamily: "var(--font-permanentMarker)",
-                                    overflowWrap: "anywhere",
+                                    height: "7%",
+                                    marginLeft: index === 0 ? "3cqw" : index >= 10 ? "8cqw" : 0,
+                                    overflow: "hidden",
+                                    fontSize: "2.4cqh",
+                                    fontWeight: 400,
+                                    lineHeight: 1.1,
+                                    whiteSpace: "nowrap",
+                                    textOverflow: "ellipsis",
                                 }}
                             >
                                 {note.name}
                             </li>
                         ))}
-                    </ol>
-
-                    {pinnedNotes.length > 0 && (
-                        <ul
-                            aria-label="More recent notes pinned to the board"
-                            className="mt-5 grid list-none grid-cols-2 gap-3 p-0"
-                        >
-                            {pinnedNotes.map((note, index) => (
-                                <li
-                                    key={note.id}
-                                    className="relative flex min-h-24 items-center justify-center rounded-sm border border-[#d6b975] bg-[#ffe8ad] px-2 py-4 text-center shadow-md"
-                                    style={{
-                                        fontFamily: "var(--font-permanentMarker)",
-                                        overflowWrap: "anywhere",
-                                        transform: `rotate(${[-2, 1.5, -1, 2][index % 4]}deg)`,
-                                    }}
-                                >
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute -top-3 left-1/2 -translate-x-1/2 text-xl"
-                                    >
-                                        {["🤍", "💗", "💚", "🤍"][index % 4]}
-                                    </span>
-                                    {note.name}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </section>
+                    </ul>
+                    <ul
+                        aria-label="More recent sticky notes, pinned to the board"
+                        style={{
+                            position: "absolute",
+                            top: "25%",
+                            left: "52.5%",
+                            width: "30%",
+                            height: "58%",
+                            display: "grid",
+                            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                            gridTemplateRows: "repeat(4, minmax(0, 1fr))",
+                            gap: "1cqh",
+                            listStyle: "none",
+                            padding: "1.2cqh 0.5cqw 0.8cqh",
+                            margin: 0,
+                        }}
+                    >
+                        {pinnedNotes.map((note, index) => (
+                            <li
+                                key={note.id}
+                                className="menu-subtitle"
+                                style={{
+                                    position: "relative",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    minWidth: 0,
+                                    padding: "1.2cqh 0.5cqw 0.6cqh",
+                                    backgroundColor: "#ffe8ad",
+                                    border: "1px solid #d6b975",
+                                    borderRadius: "3px",
+                                    boxShadow: "2px 3px 6px rgba(50, 30, 10, 0.3)",
+                                    fontFamily: "var(--font-permanentMarker)",
+                                    fontSize: "1.7cqh",
+                                    fontWeight: 600,
+                                    lineHeight: 1.05,
+                                    textAlign: "center",
+                                    overflowWrap: "anywhere",
+                                    transform: `rotate(${[-2, 1.5, -1, 2][index % 4]}deg)`,
+                                }}
+                            >
+                                <HeartPin index={index} size="3cqh" top="-1.1cqh" />
+                                {note.name}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </main>
     );

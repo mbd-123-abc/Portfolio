@@ -2,7 +2,8 @@
 /*August 10 2026*/
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import ScrollHint from "../components/ScrollHint.js";
 import { getMenuData, isSecretCode } from "./menuData";
 
 /* Inner cream area of MenuMobile.png (365x675), measured from pixels:
@@ -19,6 +20,7 @@ const itemStyle = { fontSize: "18px", lineHeight: 1.2 };
 const descStyle = { fontSize: "14px", lineHeight: 1.2, marginBottom: "4px" };
 
 export default function MobileMenu() {
+  const scrollerRef = useRef(null);
   const [input, setInput] = useState("");
   const [secretCodeCorrect, setSecretCodeCorrect] = useState(false);
   const menuData = getMenuData(secretCodeCorrect);
@@ -60,7 +62,7 @@ export default function MobileMenu() {
             position: "fixed",
             top: "6px",
             left: "6px",
-            width: "44px",
+            width: "80px",
             height: "auto",
             zIndex: 20,
           }}
@@ -68,6 +70,7 @@ export default function MobileMenu() {
       </Link>
 
       <div
+        ref={scrollerRef}
         className="no-scrollbar"
         style={{
           position: "absolute",
@@ -121,6 +124,20 @@ export default function MobileMenu() {
             style={{ marginTop: "12px" }}
           />
         )}
+      </div>
+      <div
+        style={{ position: "absolute", ...FRAME, zIndex: 11, pointerEvents: "none" }}
+      >
+        <ScrollHint
+          hintKey="menu"
+          sides={["down"]}
+          targetRef={scrollerRef}
+          axis="y"
+          placement="absolute"
+          color="#5a4636"
+          backdrop="rgba(255,244,223,0.85)"
+          shadow="none"
+        />
       </div>
     </div>
   );

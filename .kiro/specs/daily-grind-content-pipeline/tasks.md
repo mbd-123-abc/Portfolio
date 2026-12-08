@@ -205,33 +205,38 @@ The code is plain JavaScript (ES modules) in a Next.js App Router project. Pure 
 - [x] 12. Final checkpoint
   - Run `npm test` and `npm run lint`, and confirm every test passes. Ask the user to check the page with `?sample=full`, `?sample=partial` and `?sample=empty` for slot alignment.
 
-- [ ] 13. Mobile pages
-  - [-] 13.1 Extract shared Daily Grind pieces
+- [x] 13. Mobile pages
+  - [x] 13.1 Extract shared Daily Grind pieces
     - Move the fetch-and-parse logic from `desktopDailyGrind.js` into `lib/portfolio/usePortfolio.js`.
     - Move `FreshCard`, `WorksNote`, `CardImage`, the incognito icon, title scaling and link styles into `app/dailygrind/cards.js`, taking the slot set as a prop.
     - Make `toPercent` accept the artwork size, defaulting to 1536 × 1024. Keep the desktop page's output and all existing tests unchanged.
     - _Requirements: 17.3_
-  - [~] 13.2 Build the mobile Daily Grind page
+  - [x] 13.2 Build the mobile Daily Grind page
     - Measure `DailyGrindMobile.png` from pixels and write `lib/portfolio/mobileSlots.js`.
     - Render the artwork at 365 / 675 with `cqw` sizing, the cards from `cards.js`, the airplane-and-hearts SVG in the Breaking News photo, the fitted headline, the uncropped `Newspaper.jpeg` and the fitted editorial text.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
-  - [-] 13.3 Build the mobile Menu page
+  - [x] 13.3 Build the mobile Menu page
     - Move `menuData` and the secret-code logic into `app/menu/menuData.js` and use it from both menus.
     - Render the fixed `MenuMobile.png` with a scrollable menu area measured to the frame's inner border.
     - _Requirements: 17.1, 17.7, 17.8_
-  - [-] 13.4 Build the mobile Current Read page
+  - [x] 13.4 Build the mobile Current Read page
     - Render `CurrentReadMobile.png`, the book link measured from the artwork, and the quotes on cream notes above the book, with overflow below it.
     - _Requirements: 17.1, 17.9, 17.10_
-  - [-] 13.5 Build the mobile Journal page
+  - [x] 13.5 Build the mobile Journal page
     - Move the note logic into `app/journal/useStickyNotes.js` and use it from both journals.
     - Render `JournalBack.png` at screen height in a horizontal scroller like `mobileCafe.js`, with the notes at the desktop percentages and a fixed Note_Form bar on top.
     - _Requirements: 17.1, 17.11, 17.12, 17.13_
-  - [~] 13.6 Write component tests for the mobile pages
+  - [x] 13.6 Write component tests for the mobile pages
     - Cover the home links, Daily Grind data and links, airplane SVG, uncropped editorial photo, menu scroll area and secret code, book link and quote split, journal fixed form, scroller and post flow.
     - Extend the slot property test (Property 21) to every rect in `mobileSlots.js` against 365 × 675.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.7, 17.8, 17.9, 17.10, 17.11, 17.12, 17.13_
 
-- [~] 14. Mobile checkpoint
+  - [ ] 13.7 Make the landing and café mobile pages scroll from the middle
+    - Rewrite `app/mobileEntry.js` to show `PortfolioEntry.png` at screen height in a horizontal scroller, with the café and Daily Grind links at the desktop percentages.
+    - Add `LISTED_LEFT_PERCENT = 35` and the initial scroll to both `app/mobileEntry.js` and `app/cafe/mobileCafe.js`, and add component tests.
+    - _Requirements: 17.14, 17.15_
+
+- [x] 14. Mobile checkpoint
   - Run `npm test` and `npx eslint app lib`, and confirm the desktop pages still pass. Ask the user to check each page in a phone-sized window.
 
 ## Notes
@@ -257,7 +262,7 @@ The code is plain JavaScript (ES modules) in a Next.js App Router project. Pure 
     { "id": 8, "tasks": ["12"] },
     { "id": 9, "tasks": ["13.1", "13.3", "13.4", "13.5"] },
     { "id": 10, "tasks": ["13.2"] },
-    { "id": 11, "tasks": ["13.6"] },
+    { "id": 11, "tasks": ["13.6", "13.7"] },
     { "id": 12, "tasks": ["14"] }
   ]
 }

@@ -1,7 +1,9 @@
+"use client";
 /*Mahika Bagri*/
 /*August 10 2026*/
 
 import Link from "next/link";
+import GlowLink from "./components/GlowLink.js";
 
 export default function DesktopEntry() {
   return (
@@ -12,22 +14,20 @@ export default function DesktopEntry() {
         className="w-full h-full object-contain"
         priority
       />
-      <Link href="/cafe"  
-      className="absolute z-10"
+      <GlowLink glowKey="entry:cafe" href="/cafe" className="absolute z-10"
       style={{
-        top: "46%",
-        left: "48%",
-        width: "5%",
-        height: "8%",
+        top: "45.5%",
+        left: "47.5%",
+        width: "6.5%",
+        height: "10.5%",
       }}
     />
-    <Link href="/dailygrind"  
-      className="absolute z-10"
+    <GlowLink glowKey="entry:dailygrind" href="/dailygrind" className="absolute z-10"
       style={{
-        top: "65%",
-        left: "15%",
-        width: "9%",
-        height: "27%",
+        top: "64.5%",
+        left: "12%",
+        width: "14%",
+        height: "33%",
       }}
     />
     </div>

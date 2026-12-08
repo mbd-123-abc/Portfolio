@@ -189,6 +189,17 @@ body {
   height: 18%;
 }
 
+@media (max-width: 767px) {
+  .home-static,
+  .home-scroll {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    top: 8px;
+    left: 8px;
+  }
+}
+
 .speech-bubble {
   position: relative;         
   background: #ffffff;         
@@ -208,4 +219,62 @@ body {
   border-width: 15px 15px 0;   
   border-style: solid;
   border-color: #ffffff transparent transparent transparent; 
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* White glow for invisible tap areas drawn over artwork (hidden once tapped, see GlowLink). */
+.tap-glow {
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.2) 60%, transparent 80%);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.95),
+    0 0 30px 12px rgba(255, 255, 255, 0.75),
+    inset 0 0 20px 6px rgba(255, 255, 255, 0.5);
+  animation: tap-glow-pulse 2.2s ease-in-out infinite;
+}
+.tap-glow:hover,
+.tap-glow:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 1),
+    0 0 44px 18px rgba(255, 255, 255, 0.95),
+    inset 0 0 20px 6px rgba(255, 255, 255, 0.5);
+}
+@keyframes tap-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.95),
+      0 0 30px 12px rgba(255, 255, 255, 0.75),
+      inset 0 0 20px 6px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 1),
+      0 0 44px 18px rgba(255, 255, 255, 0.95),
+      inset 0 0 20px 6px rgba(255, 255, 255, 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-glow { animation: none; }
+}
+
+/* Scroll hints: chevrons that nudge toward unseen content (see ScrollHint). */
+@keyframes scroll-hint-left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
+@keyframes scroll-hint-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes scroll-hint-up { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes scroll-hint-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.scroll-hint { pointer-events: none; }
+.scroll-hint-nudge-left { animation: scroll-hint-left 1.4s ease-in-out infinite; }
+.scroll-hint-nudge-right { animation: scroll-hint-right 1.4s ease-in-out infinite; }
+.scroll-hint-nudge-up { animation: scroll-hint-up 1.4s ease-in-out infinite; }
+.scroll-hint-nudge-down { animation: scroll-hint-down 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="scroll-hint-nudge-"] { animation: none; }
 }

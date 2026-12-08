@@ -37,3 +37,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor / tooling
+.kiro/
+.vscode/
+.idea/
+*.swp
+*.swo
+.eslintcache
+
+# os
+**/.DS_Store
+Thumbs.db
+
+# local backups
+*.bak
+*.orig

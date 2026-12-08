@@ -25,6 +25,7 @@ const tangerine = Tangerine({
 const nunito = Nunito({
   weight: '400',
   subsets: ["latin"],
+  variable: "--font-nunito",
 });
 
 const bebasNeue = Bebas_Neue({
@@ -47,7 +48,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${permanentMarker.className} ${permanentMarker.variable} ${tangerine.variable} ${loversQuarrel.variable} antialiased`}>
+      <body className={`${permanentMarker.className} ${permanentMarker.variable} ${tangerine.variable} ${loversQuarrel.variable} ${nunito.variable} antialiased`}>
         {children}
         <Footer />
         <Analytics />

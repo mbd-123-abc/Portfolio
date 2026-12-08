@@ -560,6 +560,7 @@ Each `app/<page>/page.js` already picks the mobile component when the window is 
 
 - The artwork box is `width: 100vw` (capped at 480 pixels) with `aspect-ratio: 365 / 675` and `container-type: inline-size`, so `cqw` sizes scale with the phone width. The page scrolls vertically when the artwork is taller than the screen.
 - Fresh cards and Works notes come from `cards.js`, positioned with `MOBILE_SLOTS`. Links stay on the READ buttons and on the brewing/simmering/steeping labels.
+- The mobile page does not show card blurbs: it passes `showBlurb={false}` to `FreshCard` and `WorksNote`, which then omit the blurb element and lay the title out as if the item had no blurb (4-line limit on Fresh cards, `FitText` fitting the title alone). `showBlurb` defaults to `true`, so desktop is unchanged.
 - Breaking News: an inline SVG of a paper airplane with a dashed flight path and small hearts, in the text color, fills the photo. The headline fits on the ruled lines with `useFitText`.
 - Author's Editorial: `Newspaper.jpeg` with `object-fit: contain`, rotated to match the measured photo, and `EDITORIAL_TEXT` fitted to the measured ruled lines. Both constants are imported from the desktop component so they stay in one place.
 
@@ -573,7 +574,7 @@ Each `app/<page>/page.js` already picks the mobile component when the window is 
 
 - `CurrentReadMobile.png` at 365 × 675, scaled to the window width.
 - A transparent link over the book (measured from the artwork) opens `NEXT_PUBLIC_CURRENT_READ`.
-- `NEXT_PUBLIC_CURRENT_READ_QUOTE` is split on newlines, trimmed, and stripped of wrapping quote marks into separate quotes. Up to two go on small tilted cream paper notes in the area above the book (the window and shelves). The rest go on one note on the table below the book. Each note uses `useFitText` so no quote is cut.
+- `NEXT_PUBLIC_CURRENT_READ_QUOTE` is shown as plain text in one absolutely positioned `<div>` with `white-space: pre-line`, so its line breaks are preserved. There is no splitting, fitting, or notes; position and size are simple placeholder styles to edit.
 
 ### Journal (mobile)
 

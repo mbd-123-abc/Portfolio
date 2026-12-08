@@ -2,6 +2,7 @@
 /*October 25 2026*/
 
 import Link from "next/link";
+import GlowLink from "../components/GlowLink.js";
 
 export default function DesktopCurrentread() {
     const current_read = process.env.NEXT_PUBLIC_CURRENT_READ
@@ -22,7 +23,7 @@ export default function DesktopCurrentread() {
                         className="home-static"
                     />
                 </Link>
-                <Link href={current_read}  
+                <GlowLink glowKey="currentread:book" href={current_read}  
                     className="absolute z-10"
                     style={{
                     top: "15%",
