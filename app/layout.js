@@ -8,6 +8,7 @@ import { Lovers_Quarrel } from "next/font/google";
 import { Tangerine } from "next/font/google"; 
 import "./globals.css";
 import Footer from "./components/Footer";
+import CatsGate from "./components/CatsGate";
 import { Analytics } from '@vercel/analytics/react';
 
 const permanentMarker = Permanent_Marker({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
       <body className={`${permanentMarker.className} ${permanentMarker.variable} ${tangerine.variable} ${loversQuarrel.variable} ${nunito.variable} antialiased`}>
         {children}
         <Footer />
+        <CatsGate />
         <Analytics />
       </body>
     </html>

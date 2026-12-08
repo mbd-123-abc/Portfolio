@@ -2,9 +2,10 @@
 /*August 10 2026*/
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import ScrollHint from "../components/ScrollHint.js";
 import { getMenuData, isSecretCode } from "./menuData";
+import { isUnlocked, subscribe, unlock } from "../../lib/cats/catsState.js";
 
 /* Inner cream area of MenuMobile.png (365x675), measured from pixels:
    x 48..318, y 60..500 (clear of the vines, top garland and bottom lotuses). */
@@ -22,15 +23,14 @@ const descStyle = { fontSize: "14px", lineHeight: 1.2, marginBottom: "4px" };
 export default function MobileMenu() {
   const scrollerRef = useRef(null);
   const [input, setInput] = useState("");
-  const [secretCodeCorrect, setSecretCodeCorrect] = useState(false);
+  const secretCodeCorrect = useSyncExternalStore(subscribe, isUnlocked, () => false);
   const menuData = getMenuData(secretCodeCorrect);
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       if (isSecretCode(input)) {
-        setSecretCodeCorrect(true);
+        unlock();
       } else {
-        setSecretCodeCorrect(false);
         setInput("");
       }
     }

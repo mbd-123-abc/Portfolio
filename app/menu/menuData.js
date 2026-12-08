@@ -56,8 +56,7 @@ export function getMenuData(secretCodeCorrect) {
     },
     {
       title: "Secret Menu",
-      // TODO
-      items: secretCodeCorrect ? [""] : ["Not everything is on the menu*"],
+      items: secretCodeCorrect ? ["✨Cats Unlocked✨"] : ["Not everything is on the menu*"],
       descriptions: [""],
     },
   ];

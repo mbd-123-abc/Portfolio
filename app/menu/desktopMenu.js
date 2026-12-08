@@ -2,12 +2,13 @@
 /*August 15 2026*/
 
 import Link from "next/link";
-import {useState} from "react";
+import { useState, useSyncExternalStore } from "react";
 import { getMenuData, isSecretCode } from "./menuData";
+import { isUnlocked, subscribe, unlock } from "../../lib/cats/catsState.js";
 
 export default function DesktopMenu() {
   const [input, setInput] = useState("");
-  const [secretCodeCorrect, setSecretCodeCorrect] = useState(false)
+  const secretCodeCorrect = useSyncExternalStore(subscribe, isUnlocked, () => false);
   const menuData = getMenuData(secretCodeCorrect);
   const updateInput = (e) => {
     setInput(e.target.value);
@@ -15,9 +16,8 @@ export default function DesktopMenu() {
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       if (isSecretCode(input)) {
-        setSecretCodeCorrect(true) 
+        unlock();
       } else {
-        setSecretCodeCorrect(false)
         setInput("");
       }
     }

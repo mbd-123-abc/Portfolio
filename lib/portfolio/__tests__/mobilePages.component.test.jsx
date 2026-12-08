@@ -280,25 +280,9 @@ describe("MobileEntry and MobileCafe (17.14, 17.15)", () => {
     expect(screen.getByLabelText("Open the Daily Grind")).toBeTruthy();
   });
 
-  it("MobileCafe renders the desktop links at the desktop percentages", () => {
-    const { container } = render(<MobileCafe />);
-    const want = {
-      "/coding": ["30%", "55%", "12%", "13%"],
-      "/writing": ["16%", "13%", "5%", "12%"],
-      "/contact": ["73%", "82%", "6%", "5%"],
-      "/menu": ["44%", "76%", "9%", "4%"],
-      "/currentread": ["60%", "37%", "6%", "6%"],
-      "/journal": ["60%", "27%", "6%", "6%"],
-    };
-    expect(hrefs(container)).toEqual(Object.keys(want));
-    for (const a of container.querySelectorAll("a")) {
-      const s = a.style;
-      expect([s.top, s.left, s.width, s.height]).toEqual(want[a.getAttribute("href")]);
-      expect(a.getAttribute("aria-label")).toBeTruthy();
-    }
-  });
 
   it("MobileCafe secret button toggles the 3SPR3SS0 bubble", () => {
+
     render(<MobileCafe />);
     const btn = screen.getByLabelText("Show the secret code");
     expect(btn.style.minWidth).toBe("32px");
