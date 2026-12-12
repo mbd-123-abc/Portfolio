@@ -33,6 +33,7 @@ export default function ProjectsPage() {
         h2Color="#ff2f28e1"
         cardColor="rgba(255, 255, 255, 0.968)"
         cardHeadColor= "#2e2a2a"
+        org="Corp Site"
         alive="View Live"
         raw="GitHub"
       />

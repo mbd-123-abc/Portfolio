@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 
-export default function ProjectContainer({projects, title, h2Color, cardColor, cardHeadColor, raw, alive}) {
+export default function ProjectContainer({projects, title, h2Color, cardColor, cardHeadColor, raw, alive, org}) {
   return (
     <div className="projects-container">
       <h2 style={{color:h2Color}}>{title}</h2>
@@ -20,6 +20,12 @@ export default function ProjectContainer({projects, title, h2Color, cardColor, c
               <p>{project.description}</p>
 
               <div className="card-links">
+                {project.org && (
+                  <Link href={project.org} className="btn btn-primary" target="_blank">
+                    {org}
+                  </Link>
+                )}
+                
                 {project.alive && (
                   <Link href={project.alive} className="btn btn-primary" target="_blank">
                     {alive}
